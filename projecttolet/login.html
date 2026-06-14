@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | THE TOLET</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Login to THE TOLET</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="login-links">
+      <a href="#" onclick="toggleForgotPassword(event)">Forgot Password?</a>
+      <a href="#" onclick="toggleCreateAccount(event)">Create Account</a>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <form id="forgotPasswordForm" style="display:none;">
+      <h3>Change Password</h3>
+      <input type="email" id="resetEmail" placeholder="Email" required>
+      <input type="password" id="newPassword" placeholder="New Password" required>
+      <button type="submit">Reset Password</button>
+      <a href="#" onclick="toggleForgotPassword(event)" class="back-link">Back to Login</a>
+    </form>
+
+    <!-- Create Account Form -->
+    <form id="createAccountForm" style="display:none;">
+      <h3>Create Account</h3>
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="email" id="newEmail" placeholder="Email" required>
+      <input type="password" id="newAccountPassword" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <button type="submit">Create Account</button>
+      <a href="#" onclick="toggleCreateAccount(event)" class="back-link">Back to Login</a>
+    </form>
+  </div>
+
+  <script>
+    // Toggle Forgot Password Form
+    function toggleForgotPassword(e) {
+      e.preventDefault();
+      document.getElementById('loginForm').style.display = 
+        document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
+      document.getElementById('forgotPasswordForm').style.display = 
+        document.getElementById('forgotPasswordForm').style.display === 'none' ? 'block' : 'none';
+      document.getElementById('createAccountForm').style.display = 'none';
+    }
+
+    // Toggle Create Account Form
+    function toggleCreateAccount(e) {
+      e.preventDefault();
+      document.getElementById('loginForm').style.display = 
+        document.getElementById('loginForm').style.display === 'none' ? 'block' : 'none';
+      document.getElementById('createAccountForm').style.display = 
+        document.getElementById('createAccountForm').style.display === 'none' ? 'block' : 'none';
+      document.getElementById('forgotPasswordForm').style.display = 'none';
+    }
+
+    // Handle login form submission
+    function handleLogin(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!email || !password) {
+        alert("⚠️ Please fill in all fields");
+        return;
+      }
+
+      // Demo credentials
+      if (email === "user@gmail.com" && password === "123456") {
+        sessionStorage.setItem('loggedIn', 'true');
+        alert("✅ Login successful!");
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+      } else {
+        alert("❌ Invalid login details\n\nDemo Login:\nuser@example.com\n123456");
+      }
+    }
+
+    // Handle forgot password
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const resetEmail = document.getElementById('resetEmail').value.trim();
+      const newPassword = document.getElementById('newPassword').value.trim();
+
+      if (!resetEmail || !newPassword) {
+        alert("⚠️ Please fill in all fields");
+        return;
+      }
+
+      alert("✅ Password reset successfully!\n\nPlease login with your new password.");
+      document.getElementById('resetEmail').value = '';
+      document.getElementById('newPassword').value = '';
+      toggleForgotPassword({ preventDefault: () => {} });
+    }
+
+    // Handle create account
+    function handleCreateAccount(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('fullName').value.trim();
+      const newEmail = document.getElementById('newEmail').value.trim();
+      const newAccountPassword = document.getElementById('newAccountPassword').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+      if (!fullName || !newEmail || !newAccountPassword || !confirmPassword) {
+        alert("⚠️ Please fill in all fields");
+        return;
+      }
+
+      if (newAccountPassword !== confirmPassword) {
+        alert("❌ Passwords do not match");
+        return;
+      }
+
+      alert("✅ Account created successfully!\n\nYou can now login with your email and password.");
+      document.getElementById('fullName').value = '';
+      document.getElementById('newEmail').value = '';
+      document.getElementById('newAccountPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+      toggleCreateAccount({ preventDefault: () => {} });
+    }
+
+    // Attach event listeners when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('loginForm').addEventListener('submit', handleLogin);
+      document.getElementById('forgotPasswordForm').addEventListener('submit', handleForgotPassword);
+      document.getElementById('createAccountForm').addEventListener('submit', handleCreateAccount);
+    });
+  </script>
+
+</body>
+</html>
